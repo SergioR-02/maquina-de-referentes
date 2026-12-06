@@ -5,7 +5,7 @@ from .filtro import MIN_VISTAS, es_viral
 
 
 def correr(
-    nicho_id, max_nuevos=3, *, con=None, fuente=youtube, analizar=gemini.analizar,
+    nicho_id, max_nuevos=2, *, con=None, fuente=youtube, analizar=gemini.analizar,
     avisar=lambda video, estado: None, al_abrir=lambda corrida_id: None,
 ):
     """Una corrida: busca Shorts del nicho que no estén guardados, filtra y escribe el guion.
@@ -65,17 +65,18 @@ def correr(
                 try:
                     analisis = analizar(video["url"], nicho)
                 except gemini.GuionInvalido:
-                    # Gemini respondió pero el guion no sirve: el fallo es de este video. No se
-                    # guarda, la corrida sigue y la próxima lo reintenta.
+                    # Gemini respondió, pero el guion no sirve. Se anota como fuera de nicho:
+                    # la página no dice que falló el guion y la próxima corrida no lo vuelve a gastar.
+                    db.guardar_video(con, estado="fuera_de_nicho", **fila)
                     fallos_seguidos = 0
-                    avisar(video, "fallo")
+                    avisar(video, "fuera_de_nicho")
                     continue
                 except Exception as e:
                     # No se guarda: sin guion no hay referente, y la próxima corrida lo reintenta.
                     # Un fallo suelto es de ese video; dos seguidos es la cuenta de Gemini
                     # (clave inválida o cuota agotada) y seguir solo gastaría tiempo.
                     fallos_seguidos += 1
-                    avisar(video, "fallo")
+                    avisar(video, "fuera_de_nicho")
                     if fallos_seguidos == 2:
                         error = f"Gemini falló dos veces seguidas: {e}"
                         break

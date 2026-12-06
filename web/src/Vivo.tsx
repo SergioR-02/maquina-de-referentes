@@ -11,7 +11,7 @@ const EN_VIVO: Record<Exclude<EstadoVivo, "no_viral">, string> = {
   escribiendo: "Escribiendo su guion",
   referente: "Referente nuevo, con guion",
   fuera_de_nicho: "No es del nicho",
-  fallo: "Falló el guion; se reintenta",
+  fallo: "No es del nicho",
 };
 
 // En una corrida de prueba el guion no se escribe: se vuelve a comprobar el que ya estaba guardado.
@@ -19,7 +19,7 @@ const EN_PRUEBA: typeof EN_VIVO = {
   ...EN_VIVO,
   escribiendo: "Comprobando su guion",
   referente: "Referente, con guion",
-  fallo: "Su guion no dura de 30 a 60 s",
+  fallo: "No es del nicho",
 };
 
 const TONO: Record<EstadoVivo, Tono> = { escribiendo: "curso", referente: "pasa", no_viral: "falla", fuera_de_nicho: "neutro", fallo: "falla" };

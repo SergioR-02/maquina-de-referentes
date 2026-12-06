@@ -32,7 +32,7 @@ def test_la_prueba_repite_el_recorrido_con_lo_grabado():
 
     assert avisos == [
         ("corto_de_likes", "no_viral"),  # el filtro de siempre: 21.821 likes no llegan a 30.000
-        ("guion_corto", "escribiendo"), ("guion_corto", "fallo"),  # termina en el segundo 22
+        ("guion_corto", "escribiendo"), ("guion_corto", "fuera_de_nicho"),  # el guion no dura: se anota como fuera de nicho
         ("circo", "escribiendo"), ("circo", "fuera_de_nicho"),
         ("bueno", "escribiendo"), ("bueno", "referente"),
         ("otro", "escribiendo"), ("otro", "referente"),  # el del segundo hashtag del nicho

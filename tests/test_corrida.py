@@ -217,7 +217,7 @@ def test_un_guion_invalido_no_detiene_la_corrida(con):
     resumen = correr("gimnasios", 5, con=con, fuente=fuente, analizar=solo_sirve_el_tercero)
 
     assert (resumen["nuevos"], resumen["error"]) == (1, None)
-    assert estados(con) == {"v2": "referente"}  # v0 y v1 no se guardan: la próxima corrida los reintenta
+    assert estados(con) == {"v0": "fuera_de_nicho", "v1": "fuera_de_nicho", "v2": "referente"}
 
 
 def test_avisa_cada_cambio_de_estado_para_el_avance_en_vivo(con):

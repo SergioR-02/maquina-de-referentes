@@ -58,7 +58,7 @@ class _Grabadas:
                 transcripcion=fila["transcripcion"] or "", guion=(fila["guion"] or "").splitlines(),
             )
         except ValidationError as e:
-            # Como con Gemini de verdad: un guion que no dura lo pedido es fallo de ese video.
+            # Como con Gemini de verdad: un guion que no dura lo pedido se anota como fuera de nicho.
             raise gemini.GuionInvalido(str(e)) from None
 
 

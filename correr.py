@@ -5,7 +5,7 @@ from maquina import corrida, db, gemini, nichos, prueba
 
 parser = argparse.ArgumentParser(description="Corre la máquina de referentes para un nicho.")
 parser.add_argument("nicho", choices=sorted(nichos.cargar()))
-parser.add_argument("--max", type=int, default=3, help="referentes nuevos a traer (por defecto 3)")
+parser.add_argument("--max", type=int, default=2, help="referentes nuevos a traer (por defecto 2)")
 parser.add_argument(
     "--prueba", action="store_true",
     help="corrida de prueba: repite los videos ya guardados, sin llamar a YouTube ni a Gemini y sin guardar nada",
