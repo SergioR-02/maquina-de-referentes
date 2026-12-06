@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+referentes.db.lock
+
+# Trabajo interno (registro de la sesión, notas de producto y bocetos de diseño): no se publica.
+BITACORA.md
+PRODUCT.md
+.impeccable/
+
+# Frontend: dependencias y resultado de compilar (se generan con npm).
+web/node_modules/
+web/dist/
