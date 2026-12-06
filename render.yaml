@@ -1,0 +1,20 @@
+# Despliegue en Render (https://render.com): un servicio web gratuito con el dashboard.
+# No lleva GEMINI_API_KEY a propósito: sin clave el sitio solo ofrece la corrida de prueba, y
+# así nadie con el enlace puede gastar el cupo de Gemini (20 peticiones al día en el nivel gratis).
+services:
+  - type: web
+    name: maquina-de-referentes
+    runtime: python
+    plan: free
+    # La página es una app de React: además de las dependencias de Python hay que compilarla.
+    # El entorno de Python de Render trae Node y npm. `--include=dev` porque Vite y Tailwind, que
+    # son los que compilan, están en devDependencies y con NODE_ENV=production npm no los instala.
+    buildCommand: pip install -r requirements.txt && npm ci --include=dev --prefix web && npm run build --prefix web
+    # Waitress en vez del servidor de desarrollo de Flask, y un solo proceso: el avance de la
+    # corrida vive en memoria (EN_CURSO, en servidor.py); con varios procesos uno la lanzaría
+    # y otro respondería que no hay ninguna.
+    startCommand: waitress-serve --host=0.0.0.0 --port=$PORT servidor:app
+    envVars:
+      # La misma versión de Node con la que se compiló y probó en local.
+      - key: NODE_VERSION
+        value: 22.20.0
