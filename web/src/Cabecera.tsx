@@ -20,7 +20,7 @@ function Marca() {
 }
 
 /** Cambia entre fondo claro y oscuro. Al cargar ya viene puesto (lo decide index.html: lo último
-    que se eligió aquí o, si nunca se tocó, el tema del sistema). */
+    que se eligió aquí o, si nunca se tocó, el modo claro). */
 function Tema() {
   const [oscuro, setOscuro] = useState(() => document.documentElement.dataset.tema === "oscuro");
   useEffect(() => {
