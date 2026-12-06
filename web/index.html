@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2e8d9">
+<meta name="description" content="Shorts virales por nicho, con sus cifras comprobadas contra el mínimo y un guion para cada uno.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231b1530'/%3E%3Crect x='5' y='13.5' width='22' height='5' rx='2.5' fill='%23453b6e'/%3E%3Crect x='5' y='13.5' width='16' height='5' rx='2.5' fill='%231fcf7c'/%3E%3Crect x='11' y='9' width='3' height='14' rx='1.5' fill='%23f6eede'/%3E%3C/svg%3E">
+<title>Máquina de referentes</title>
+<script>
+// El tema se decide antes de pintar, para que quien usa la página en oscuro no la vea parpadear
+// en claro: manda lo que eligió con el botón de la cabecera y, si nunca lo tocó, el de su sistema.
+(function () {
+  var tema;
+  try { tema = localStorage.getItem("tema"); } catch (error) { /* almacenamiento bloqueado: se usa el del sistema */ }
+  if (tema !== "claro" && tema !== "oscuro") tema = matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro";
+  document.documentElement.dataset.tema = tema;
+})();
+</script>
+</head>
+<body>
+<div id="raiz"></div>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito Variable", ui-rounded, system-ui, sans-serif;
+
+  /* Superficies: papel arena de fondo, tarjetas blancas y «pozos» dentro de las tarjetas. */
+  --color-papel: #f2e8d9;
+  --color-arena: #e6d9c5;
+  --color-tarjeta: #ffffff;
+  --color-pozo: #f7f1e8;
+  --color-riel: #e6dccb;
+  /* El tramo vacío de una barra que va sobre un fondo de color (las cajas verde y roja de la ficha). */
+  --color-surco: #ffffff;
+
+  /* Texto. El secundario da 7,1:1 sobre blanco y 5,9:1 sobre el papel. */
+  --color-tinta: #1b1530;
+  --color-tinta-suave: #5a5470;
+
+  /* Cada color tiene un solo oficio: cobalto es «se pulsa o está elegido», verde «pasa el
+     mínimo», rojo «no llega» y ámbar «en curso o de prueba». */
+  --color-accion: #2b44ff;
+  --color-accion-fuerte: #1c2fd1;
+  --color-accion-texto: #1c2fd1;
+  --color-accion-tenue: #e7eaff;
+  --color-pasa: #00a35c;
+  --color-pasa-texto: #06713f;
+  --color-pasa-tenue: #dcf5e6;
+  --color-falla: #f0384a;
+  --color-falla-texto: #b3182b;
+  --color-falla-tenue: #ffe3e3;
+  --color-curso: #ffb81f;
+  --color-curso-texto: #7a4b00;
+  --color-curso-tenue: #fff0cc;
+
+  /* Filo de la marca del mínimo. En claro no hace falta; en oscuro la separa de la barra verde. */
+  --color-contorno: transparent;
+  /* Aro de un video revisado y descartado en las tarjetas de corrida: 3,3:1 sobre la tarjeta. */
+  --color-punto: #9f8c70;
+  --color-barra: #c4b294;
+  --color-barra-fuerte: #a8957a;
+
+  --radius-tarjeta: 1.25rem;
+  --shadow-tarjeta: 0 1px 2px var(--sombra-fina), 0 10px 24px -16px var(--sombra);
+  --shadow-alta: 0 2px 4px var(--sombra-fina), 0 16px 32px -16px var(--sombra-alta), inset 0 0 0 1px var(--filo);
+  --ease-salida: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-crecer: crecer 800ms var(--ease-salida) both;
+  --animate-latir: latir 1.4s ease-in-out infinite;
+
+  @keyframes crecer {
+    from { transform: scaleX(0); }
+  }
+  @keyframes latir {
+    50% { opacity: 0.3; }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    --sombra-fina: rgb(27 21 48 / 0.05);
+    --sombra: rgb(27 21 48 / 0.22);
+    --sombra-alta: rgb(27 21 48 / 0.3);
+    --filo: transparent;
+  }
+
+  /* Modo oscuro: los mismos nombres con otros valores, así ningún componente pregunta por el tema.
+     El papel pasa a índigo de noche y la tinta a crema: «bg-tarjeta» sigue siendo «el fondo de una
+     tarjeta», blanco de día y #261f42 de noche. Lo pone el botón de la cabecera (data-tema en <html>). */
+  [data-tema="oscuro"] {
+    color-scheme: dark;
+    --color-papel: #161128;
+    --color-arena: #3a3160;
+    --color-tarjeta: #261f42;
+    --color-pozo: #30284f;
+    --color-riel: #453b6e;
+    --color-surco: #120d22;
+    --color-tinta: #f6eede;
+    --color-tinta-suave: #b8afd0;
+    --color-accion: #4f63ff;
+    --color-accion-fuerte: #3d50ea;
+    --color-accion-texto: #aeb9ff;
+    --color-accion-tenue: #2a2f73;
+    --color-pasa: #1fcf7c;
+    --color-pasa-texto: #6fe6ad;
+    --color-pasa-tenue: #113a2b;
+    --color-falla: #ff5468;
+    --color-falla-texto: #ffa0aa;
+    --color-falla-tenue: #4b1a26;
+    --color-curso: #ffc03d;
+    --color-curso-texto: #ffd684;
+    --color-curso-tenue: #45330e;
+    --color-contorno: #161128;
+    --color-punto: #8479b3;
+    --color-barra: #453b6e;
+    --color-barra-fuerte: #5d5290;
+    /* Sobre un fondo oscuro la sombra casi no se ve: al pasar el cursor, la tarjeta gana un filo claro. */
+    --sombra-fina: rgb(0 0 0 / 0.3);
+    --sombra: rgb(0 0 0 / 0.6);
+    --sombra-alta: rgb(0 0 0 / 0.8);
+    --filo: rgb(246 238 222 / 0.16);
+  }
+  body {
+    background: var(--color-papel);
+    color: var(--color-tinta);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-accion);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accion);
+    outline-offset: 2px;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  input {
+    caret-color: var(--color-accion);
+  }
+  /* Barras de desplazamiento del color del papel, sin flechas: la de las corridas mide 10 px
+     de alto bajo las tarjetas. Firefox no entiende ::-webkit-scrollbar y usa las dos propiedades
+     estándar. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: var(--color-barra) content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-barra-fuerte);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-barra) transparent;
+    }
+  }
+}
+
+/* Quien pide menos movimiento ve los cambios al instante: las barras aparecen ya llenas y el
+   punto de «en curso» deja de latir. */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
