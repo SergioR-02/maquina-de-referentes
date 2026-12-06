@@ -5,7 +5,7 @@ from .filtro import MIN_VISTAS, es_viral
 
 
 def correr(
-    nicho_id, max_nuevos=5, *, con=None, fuente=youtube, analizar=gemini.analizar,
+    nicho_id, max_nuevos=3, *, con=None, fuente=youtube, analizar=gemini.analizar,
     avisar=lambda video, estado: None, al_abrir=lambda corrida_id: None,
 ):
     """Una corrida: busca Shorts del nicho que no estén guardados, filtra y escribe el guion.

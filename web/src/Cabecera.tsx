@@ -82,7 +82,7 @@ const PRINCIPAL = "bg-accion text-white shadow-[0_8px_18px_-8px_rgb(43_68_255/0.
 const SECUNDARIO = "bg-tarjeta text-accion-texto shadow-tarjeta enabled:hover:bg-accion-tenue";
 
 export function Lanzador({ m }: { m: Maquina }) {
-  const [max, setMax] = useState<number | null>(5);
+  const [max, setMax] = useState<number | null>(3);
   const id = useId();
   const { activa, prueba } = m.vivo;
   const ocupado = activa || m.lanzando;
@@ -94,7 +94,7 @@ export function Lanzador({ m }: { m: Maquina }) {
   return (
     <form className="flex flex-wrap items-center gap-2.5 max-sm:w-full" onSubmit={(evento) => evento.preventDefault()}>
       <NumberField.Root id={id} value={max} onValueChange={setMax} min={1} max={20} disabled={ocupado} className="flex items-center gap-2.5 max-sm:w-full">
-        <Ayuda texto="Cuántos referentes nuevos trae la corrida como mucho, de 1 a 20. Con 5 se detiene al quinto que pasa el filtro.">
+        <Ayuda texto="Cuántos referentes nuevos trae la corrida como mucho, de 1 a 20. Con 3 se detiene al tercero que pasa el filtro.">
           <label htmlFor={id} className="font-bold text-tinta-suave">Máximo</label>
         </Ayuda>
         <NumberField.Group className="flex h-11 items-center rounded-full bg-tarjeta px-1 shadow-tarjeta">
