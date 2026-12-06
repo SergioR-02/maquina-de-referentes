@@ -1,0 +1,22 @@
+{
+  "gimnasios": {
+    "nombre": "Gimnasios",
+    "negocio": "un gimnasio de barrio en Bogotá",
+    "hashtags": ["gimnasio", "gym"]
+  },
+  "real_estate": {
+    "nombre": "Real estate (bienes raíces)",
+    "negocio": "una inmobiliaria en Medellín",
+    "hashtags": ["bienesraices", "inmobiliaria", "realestate"]
+  },
+  "celulares": {
+    "nombre": "Tecnología: venta de celulares",
+    "negocio": "una tienda de celulares en Bogotá",
+    "hashtags": ["celulares", "smartphone", "iphone"]
+  },
+  "email_marketing": {
+    "nombre": "Email marketing",
+    "negocio": "una agencia de email marketing para tiendas online",
+    "hashtags": ["emailmarketing"]
+  }
+}
